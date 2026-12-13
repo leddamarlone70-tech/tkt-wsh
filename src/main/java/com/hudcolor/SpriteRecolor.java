@@ -241,7 +241,8 @@ public final class SpriteRecolor {
         TreeMap<Integer, int[]> palette = new TreeMap<>();
         for (int i = 0; i < pixels.length; i++) {
             if ((pixels[i] >>> 24) == 0) continue;
-            int[] info = palette.computeIfAbsent(pixels[i] & 0xFFFFFF, k -> new int[]{0, zone[i]});
+final int zoneForPixel = zone[i];
+int[] info = palette.computeIfAbsent(pixels[i] & 0xFFFFFF, k -> new int[]{0, zoneForPixel});
             info[0]++;
         }
         StringBuilder sb = new StringBuilder("[HudColor] palette ").append(sprite).append(" :");
