@@ -106,7 +106,8 @@ public final class ShieldRecolor {
             int p = px[i];
             int a = p >>> 24;
             if (a == 0) continue;
-            palette.computeIfAbsent(p & 0xFFFFFF, k -> new int[]{0, zone[i]})[0]++;
+int currentZone = zone[i];
+palette.computeIfAbsent(p & 0xFFFFFF, k -> new int[]{0, currentZone})[0]++;
 
             int target;
             int ref;
